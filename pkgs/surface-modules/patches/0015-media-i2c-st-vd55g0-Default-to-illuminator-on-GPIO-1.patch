@@ -1,0 +1,33 @@
+From 9e98b9a2b381990b0316c196a70d57675bc491b0 Mon Sep 17 00:00:00 2001
+From: Peter Marshall <pm@petermarshall.ca>
+Date: Tue, 15 Sep 2026 15:42:48 -0400
+Subject: [PATCH 15/25] media: i2c: st-vd55g0: Default to illuminator on GPIO 1
+
+Sensors enumerated through a bus at runtime instead of a device tree may
+not have any GPIO pins detected. Assume the illuminator is connected to
+GPIO 1.
+
+Signed-off-by: Peter Marshall <pm@petermarshall.ca>
+---
+ drivers/media/i2c/vd55g1.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/media/i2c/vd55g1.c b/drivers/media/i2c/vd55g1.c
+index 6f458f611f63..b1e7bad29374 100644
+--- a/drivers/media/i2c/vd55g1.c
++++ b/drivers/media/i2c/vd55g1.c
+@@ -1893,6 +1893,11 @@ static int vd55g1_parse_dt_gpios(struct vd55g1 *sensor)
+ 		set_bit(led_gpios[i], &sensor->ext_leds_mask);
+ 	}
+ 
++	if (nb_gpios_leds == 0) {
++		sensor->gpios[1] = VD55G1_GPIO_MODE_STROBE;
++		set_bit(1, &sensor->ext_leds_mask);
++	}
++
+ 	return 0;
+ }
+ 
+-- 
+2.56.0
+

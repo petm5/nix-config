@@ -1,7 +1,7 @@
-From 806f9797d86942db28ed071ab8557eb190d10951 Mon Sep 17 00:00:00 2001
+From 25ea0cf1c1dc4df8708a2837d93a80ff692bc18b Mon Sep 17 00:00:00 2001
 From: Danila Tikhonov <danila@mainlining.org>
 Date: Sat, 1 Aug 2026 21:04:14 +0300
-Subject: [PATCH 19/20] dt-bindings: media: i2c: dw9719: Document DW9800W
+Subject: [PATCH 19/25] dt-bindings: media: i2c: dw9719: Document DW9800W
 
 Document the Dongwoon Anatech DW9800W.
 

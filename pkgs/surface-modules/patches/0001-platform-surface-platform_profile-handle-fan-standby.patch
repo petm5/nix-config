@@ -1,12 +1,13 @@
-From 1044e710b738654648406f18549cfb83d7563a3f Mon Sep 17 00:00:00 2001
+From 0c02c1d4fb2ce01dc7b7272ee9f4b8526bc093dd Mon Sep 17 00:00:00 2001
 From: Peter Marshall <petms@proton.me>
 Date: Mon, 22 Jun 2026 11:26:33 -0400
-Subject: [PATCH 01/20] platform/surface: platform_profile: add fan power state
- handling
+Subject: [PATCH 01/25] platform/surface: platform_profile: handle fan standby
+ state
 
-Add functionality that switches the fan off if a fan is present when
-entering a suspend transition and switches it back to normal operation
-afterward.
+Send a fan standby command if a fan is present when entering a PM
+suspend transition and set it back to normal during resume.
+
+Signed-off-by: Peter Marshall <pm@petermarshall.ca>
 ---
  .../surface/surface_platform_profile.c        | 63 +++++++++++++++++++
  1 file changed, 63 insertions(+)

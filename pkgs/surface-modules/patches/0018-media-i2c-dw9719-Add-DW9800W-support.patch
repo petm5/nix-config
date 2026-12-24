@@ -1,7 +1,7 @@
-From cf01bf42f9b4ee51fb5f6e1dee412f6fdcb4e6d5 Mon Sep 17 00:00:00 2001
+From 0466344448b6df230febf5cff971b26eea2040ab Mon Sep 17 00:00:00 2001
 From: Danila Tikhonov <danila@mainlining.org>
 Date: Sat, 1 Aug 2026 21:04:15 +0300
-Subject: [PATCH 18/20] media: i2c: dw9719: Add DW9800W support
+Subject: [PATCH 18/25] media: i2c: dw9719: Add DW9800W support
 
 The DW9800W uses the same chip ID and register layout as the DW9800K,
 but requires different default VCM frequency value.

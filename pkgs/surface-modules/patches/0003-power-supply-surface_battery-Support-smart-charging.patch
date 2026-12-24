@@ -1,19 +1,19 @@
-From 213d67a1d5ef5aa44f7804afd15d86c71475aef4 Mon Sep 17 00:00:00 2001
+From 1ec54caab5c89af1688cd0c65196baa03fc04644 Mon Sep 17 00:00:00 2001
 From: Peter Marshall <petms@proton.me>
 Date: Tue, 7 Jul 2026 15:15:38 -0400
-Subject: [PATCH 03/20] power: supply: surface_battery: Support smart charging
+Subject: [PATCH 03/25] power: supply: surface_battery: Support smart charging
 
 Newer Surface devices limit the battery charge to 80% based on usage
 patterns. Report the charge limit status and disengage it if requested.
 
 The charge limit is always controlled by the SAM and will be re-enabled
-after a few days depending on use.
+after an internal timeout (presumably a few days) depending on use.
 ---
  drivers/power/supply/surface_battery.c | 181 ++++++++++++++++++++++++-
  1 file changed, 177 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
-index 4ed6bb2c7774..4daf5fec74db 100644
+index 5915aa514cdb..3fa011641bec 100644
 --- a/drivers/power/supply/surface_battery.c
 +++ b/drivers/power/supply/surface_battery.c
 @@ -51,6 +51,21 @@ enum sam_battery_auth_status {
@@ -38,7 +38,7 @@ index 4ed6bb2c7774..4daf5fec74db 100644
  /* Equivalent to data returned in ACPI _BIX method, revision 0. */
  struct spwr_bix {
  	u8  revision;
-@@ -120,6 +135,24 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(ssam_bat_get_auth, __le32, {
+@@ -120,6 +135,24 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(ssam_bat_get_auth, __u8, {
  	.command_id      = 0x1b,
  });
  
@@ -88,7 +88,7 @@ index 4ed6bb2c7774..4daf5fec74db 100644
 +	if (status)
 +		return status;
 +
-+	bat->supports_smart_charging = (le32_to_cpu(bpp) & SAM_BATTERY_PROTECTION_POLICY_CHARGE_LIMIT) == SAM_BATTERY_PROTECTION_POLICY_CHARGE_LIMIT;
++	bat->supports_smart_charging = (bpp & SAM_BATTERY_PROTECTION_POLICY_CHARGE_LIMIT) == SAM_BATTERY_PROTECTION_POLICY_CHARGE_LIMIT;
 +
 +	return 0;
 +}
@@ -104,7 +104,7 @@ index 4ed6bb2c7774..4daf5fec74db 100644
 +	if (status)
 +		return status;
 +
-+	bat->charge_limit_enforced = le32_to_cpu(bcl) == SAM_BATTERY_CHARGE_LIMIT_ENFORCED;
++	bat->charge_limit_enforced = le16_to_cpu(bcl) == SAM_BATTERY_CHARGE_LIMIT_ENFORCED;
 +
 +	return 0;
 +}

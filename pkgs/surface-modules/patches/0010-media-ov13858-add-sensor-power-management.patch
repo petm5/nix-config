@@ -1,7 +1,7 @@
-From 168c122c6078fd8d0e48334964fdc3eade3b36e4 Mon Sep 17 00:00:00 2001
+From aa792011e3bb6563cae4b7e624949ccfcb3a8af5 Mon Sep 17 00:00:00 2001
 From: Peter Marshall <petms@proton.me>
 Date: Fri, 20 Feb 2026 14:23:27 -0500
-Subject: [PATCH 16/20] media: ov13858: add sensor power management
+Subject: [PATCH 10/25] media: ov13858: add sensor power management
 
 ---
  drivers/media/i2c/ov13858.c | 157 ++++++++++++++++++++++++++++++++----

@@ -1,0 +1,36 @@
+From 3f7fa721c055427fac0ae3e5dd4725e3e8e077a2 Mon Sep 17 00:00:00 2001
+From: Peter Marshall <petms@proton.me>
+Date: Fri, 20 Feb 2026 14:05:08 -0500
+Subject: [PATCH 25/25] media: ov5693: Invert horizontal flip
+
+This sensor is back side illuminated. The horizontal flip / mirror logic
+should be inverted to cancel its physical mirroring.
+---
+ drivers/media/i2c/ov5693.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/i2c/ov5693.c b/drivers/media/i2c/ov5693.c
+index 8a02870b2f9a..938f87c27a3b 100644
+--- a/drivers/media/i2c/ov5693.c
++++ b/drivers/media/i2c/ov5693.c
+@@ -384,7 +384,7 @@ static bool ov5693_bayer_shift(struct ov5693_device *ov5693)
+ 	if (mode->binning_x || mode->binning_y)
+ 		return false;
+ 
+-	hflip = ov5693->ctrls.hflip && ov5693->ctrls.hflip->val;
++	hflip = ov5693->ctrls.hflip && !ov5693->ctrls.hflip->val;
+ 	vflip = ov5693->ctrls.vflip && ov5693->ctrls.vflip->val;
+ 
+ 	return hflip ^ vflip;
+@@ -432,7 +432,7 @@ static int ov5693_flip_horz_configure(struct ov5693_device *ov5693,
+ 	int ret;
+ 
+ 	ret = cci_update_bits(ov5693->regmap, OV5693_FORMAT2_REG, bits,
+-			      enable ? bits : 0, NULL);
++			      enable ? 0 : bits, NULL);
+ 	if (ret)
+ 		return ret;
+ 
+-- 
+2.56.0
+

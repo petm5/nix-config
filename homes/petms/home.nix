@@ -19,7 +19,7 @@
   programs.nushell = {
     enable = true;
     configFile.source = dotfiles/nushell/config.nu;
-    environmentVariables = config.home.sessionVariables;
+    loadSessionVariables = true;
   };
 
   programs.helix = {
